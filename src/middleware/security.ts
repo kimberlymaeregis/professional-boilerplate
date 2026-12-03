@@ -9,11 +9,15 @@ export const helmetMiddleware = helmet({
 });
 
 export const corsMiddleware = cors({
-    origin: config.frontendUrl,
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    // In production, only allow your frontend domain
+    origin: config.isProd
+    ? config.frontendUrl //eg 
+     : ['http://localhost:4200', 'http://localhost:3001'],
+   credentials: true,
+   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
 });
+
 
 export const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,

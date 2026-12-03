@@ -4,15 +4,33 @@ import {
    Column,
    CreateDateColumn,
    UpdateDateColumn,
-   Index
-} from 'typeorm';
+   Index,
+   OneToMany
 
+} from 'typeorm';
+import { Task } from './Task';
+
+export enum UserRole {
+  USER = 'User',
+  ADMIN = 'Admin',
+}
 
 @Entity('users')
 @Index(['email'], { unique: true })
 @Index(['verificationToken'], { unique: true })
 @Index(['resetPasswordToken'], { unique: true })
+
 export class User {
+
+
+   @Column({
+  type: 'enum',
+  enum: UserRole,
+  default: UserRole.USER,
+   })
+  role!: UserRole;
+
+
    @PrimaryGeneratedColumn()
    id!: number;
 
@@ -70,4 +88,10 @@ export class User {
 
    @UpdateDateColumn()
    updatedAt!: Date;
+
+   @OneToMany(() => Task, (task) => task.user)
+  tasks!: Task[];
+
+  
+
 }

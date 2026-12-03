@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import bcrypt from 'bcrypt';
 import { AppDataSource } from '../config/data-source';
-import { User } from '../entities/User';
+import { User, UserRole } from '../entities/User';
 import { EmailService } from './emailService';
 import { BadRequestError, NotFoundError, ConflictError } from '../utils/errors';
 import { createLogger } from '../utils/logger';
@@ -43,20 +43,21 @@ export class VerificationService {
        const verificationTokenExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
 
 
-       // 4. Create user (unverified)
-       const user = userRepository.create({
-           name,
-           email,
-           password: hashedPassword,
-           age,
-           isVerified: false,
-           verificationToken,
-           verificationTokenExpiry,
-       });
+     // 4. Create user (first registered user becomes Admin, all others become User)
+    const userCount = await userRepository.count();
 
+    const user = userRepository.create({
+      name,
+      email,
+      password: hashedPassword,
+      age,
+      role: userCount === 0 ? UserRole.ADMIN : UserRole.USER,
+      isVerified: false,
+      verificationToken,
+      verificationTokenExpiry,
+    });
 
-       await userRepository.save(user);
-
+    await userRepository.save(user);
 
        // 5. Send verification email
        try {

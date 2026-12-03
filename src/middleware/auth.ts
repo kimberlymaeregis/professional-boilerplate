@@ -14,6 +14,7 @@ declare global {
            user?: {
                userId: number;
                email: string;
+               role: string;
            };
        }
    }
@@ -55,15 +56,15 @@ export const authMiddleware = async (
 
 
        // 4. Verify token
-       const decoded = await AuthService.verifyToken(token);
+       const user = await AuthService.getUserFromToken(token);
 
 
        // 5. Attach user data to request
-       req.user = decoded;
-
-
-       logger.debug('Token validated', { userId: decoded.userId });
-
+       req.user = {
+       userId: user.id,
+       email: user.email,
+       role: user.role,
+    };
 
        // 6. Continue to next middleware/route
        next();

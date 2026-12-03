@@ -4,6 +4,7 @@ import express from 'express';
 import { config } from './config/env';
 import { AppDataSource } from './config/data-source';
 import { logger } from './utils/logger';
+import { adminUserRoutes } from './routes/adminUserRoutes';
 import { 
     helmetMiddleware, 
     corsMiddleware, 
@@ -14,6 +15,8 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { userRoutes } from './routes/userRoutes';
 import { healthRoutes } from './routes/healthRoutes';
 import { authRoutes } from './routes/authRoutes';
+import { taskRoutes }  from './routes/taskRoutes';
+import compression from 'compression';
 
 const app = express();
 
@@ -24,10 +27,15 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/', apiLimiter);
 app.use(requestLoggingMiddleware);
+app.use(compression());  // Compress all responses
+
 
 app.use('/health', healthRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/auth', authRoutes);   ``
+app.use('/api/tasks', taskRoutes);
+app.use('/api/auth', authRoutes);  
+app.use('/api/admin/users', adminUserRoutes);
+
 
 app.use(notFoundHandler);
 app.use(errorHandler);

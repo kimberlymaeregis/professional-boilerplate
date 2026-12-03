@@ -4,7 +4,11 @@ import { createLogger } from '../utils/logger';
 import { InternalError } from '../utils/errors';
 
 
+
+
 const logger = createLogger('EmailService');
+
+
 
 
 // Create reusable transporter
@@ -19,10 +23,14 @@ const transporter = nodemailer.createTransport({
 });
 
 
+
+
 // Verify connection on startup
 transporter.verify()
    .then(() => logger.info('✅ Email service connected'))
    .catch((error) => logger.error('❌ Email service connection failed', { error }));
+
+
 
 
 export class EmailService {
@@ -31,7 +39,7 @@ export class EmailService {
     */
    static async sendVerificationEmail(email: string, token: string) {
        const verificationLink = `${config.frontendUrl}/verify-email?token=${token}`;
-      
+     
        const html = `
            <!DOCTYPE html>
            <html>
@@ -55,16 +63,16 @@ export class EmailService {
                <div class="container">
                    <h2>Welcome to Our App!</h2>
                    <p>Thank you for registering. Please verify your email address by clicking the button below:</p>
-                  
+                 
                    <a href="${verificationLink}" class="button">Verify Email Address</a>
-                  
+                 
                    <p>Or copy and paste this link into your browser:</p>
                    <p style="word-break: break-all; font-size: 12px;">${verificationLink}</p>
-                  
+                 
                    <p><strong>This link will expire in 24 hours.</strong></p>
-                  
+                 
                    <p>If you didn't create an account, please ignore this email.</p>
-                  
+                 
                    <div class="footer">
                        <p>This is an automated message. Please do not reply.</p>
                    </div>
@@ -72,6 +80,8 @@ export class EmailService {
            </body>
            </html>
        `;
+
+
 
 
        await this.sendEmail({
@@ -82,12 +92,14 @@ export class EmailService {
    }
 
 
+
+
    /**
     * Send password reset email
     */
    static async sendPasswordResetEmail(email: string, token: string) {
        const resetLink = `${config.frontendUrl}/reset-password?token=${token}`;
-      
+     
        const html = `
            <!DOCTYPE html>
            <html>
@@ -117,18 +129,18 @@ export class EmailService {
                <div class="container">
                    <h2>Password Reset Request</h2>
                    <p>We received a request to reset your password. Click the button below to create a new password:</p>
-                  
+                 
                    <a href="${resetLink}" class="button">Reset Password</a>
-                  
+                 
                    <p>Or copy and paste this link into your browser:</p>
                    <p style="word-break: break-all; font-size: 12px;">${resetLink}</p>
-                  
+                 
                    <div class="warning">
                        <strong>⚠️ This link will expire in 1 hour.</strong>
                    </div>
-                  
+                 
                    <p>If you didn't request a password reset, please ignore this email. Your password will remain unchanged.</p>
-                  
+                 
                    <div class="footer">
                        <p>This is an automated message. Please do not reply.</p>
                        <p>If you have concerns about your account security, please contact support.</p>
@@ -139,12 +151,16 @@ export class EmailService {
        `;
 
 
+
+
        await this.sendEmail({
            to: email,
            subject: 'Reset Your Password',
            html,
        });
    }
+
+
 
 
    /**
@@ -164,6 +180,8 @@ export class EmailService {
            });
 
 
+
+
            logger.info('Email sent successfully', {
                to: options.to,
                subject: options.subject,
@@ -171,11 +189,15 @@ export class EmailService {
            });
 
 
+
+
            // For Ethereal, log the preview URL
            if (config.email.host === 'smtp.ethereal.email') {
                const previewUrl = nodemailer.getTestMessageUrl(info);
                logger.info('📧 Ethereal preview URL', { previewUrl });
            }
+
+
 
 
            return info;
