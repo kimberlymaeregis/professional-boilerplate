@@ -1076,3 +1076,111 @@ Ethereal is ideal for development and automated tests, while SendGrid (or simila
 ## What's Next
 
 The next module builds an **Angular 21 frontend** with login and registration forms, an email verification page, forgot/reset password flows, HTTP interceptors that attach the JWT, and route guards to protect authenticated pages.
+
+
+MODULE 12:
+
+# Professional Boilerplate API
+
+A production-ready Node.js, Express, TypeScript, and TypeORM (MySQL) backend for authentication, role-based access control, user management, and task management.
+
+## Live Demo
+- **API Base URL:**https://professional-boilerplate-454d.onrender.com/api
+- **Health Check:** https://professional-boilerplate-454d.onrender.com/health
+- **Frontend App:** 'https://auth-frontend-ten-self.vercel.app'
+
+
+## Features
+- **JWT Authentication** (registration, login, `/me` session check, and active-user verification)
+- **Email Verification & Password Reset** (token-based flows with expiry)
+- **Role-Based Access Control (`Admin` / `User`)** (first registered user automatically becomes `Admin`; subsequent users register as `User`)
+- **Task Management CRUD** (user-scoped tasks, priority/status tracking, plus Admin task assignment and enable/disable controls)
+- **Admin User Management** (user directory, create pre-verified users, update roles, activate/deactivate accounts)
+- **Security & Performance** (Helmet headers, CORS for production & local dev, API rate limiting, gzip compression)
+- **Request Validation & Structured Logging** (Joi environment/request validation and Winston logger)
+- **Automatic Production Migrations** via TypeORM on startup
+
+## Tech Stack
+- **Runtime & Language:** Node.js + TypeScript
+- **Framework:** Express.js
+- **Database & ORM:** MySQL + TypeORM
+- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), `bcrypt`, `helmet`, `cors`, `express-rate-limit`
+- **Email Service:** Nodemailer (Brevo SMTP)
+- **Validation & Logging:** Joi, Winston
+
+## API Endpoints
+
+### Health
+- `GET /health` - Server & database health check
+
+### Authentication
+- `POST /api/auth/register` - Register new user (accepts `name`, `email`, `password`, optional `age`) and send verification email
+- `POST /api/auth/login` - Authenticate user and return JWT + user profile
+- `GET /api/auth/verify-email` - Verify email address using token
+- `POST /api/auth/forgot-password` - Request password reset email
+- `POST /api/auth/reset-password` - Reset password using token
+- `GET /api/auth/me` - Get currently authenticated user (Protected)
+
+### Tasks (Protected)
+- `GET /api/tasks` - Get tasks (user's own tasks for `User`, all tasks for `Admin`)
+- `POST /api/tasks` - Create a new task
+- `PUT /api/tasks/:id` / `PATCH /api/tasks/:id` - Update task details, status, or Admin disable/enable state
+- `DELETE /api/tasks/:id` - Delete a task
+
+### Users (Protected)
+- `GET /api/users` - Get all users
+- `GET /api/users/:id` - Get user by ID
+- `PUT /api/users/:id` - Update user
+- `DELETE /api/users/:id` - Delete user
+
+### Admin User Management (Protected — Admin Only)
+- `GET /api/admin/users` - List all users for the admin directory
+- `POST /api/admin/users` - Create a pre-verified user with a chosen role
+- `PATCH /api/admin/users/:id` - Update user role or active status
+
+## Setup Instructions
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/kimberlymaeregis/professional-boilerplate.git](https://github.com/kimberlymaeregis/professional-boilerplate.git)
+   cd professional-boilerplate
+
+   Install dependencies:
+
+Bash
+npm install
+Create a .env file from .env.example and fill in your local/production credentials.
+
+Run database migrations:
+
+Bash
+npm run migration:run
+Start the development server:
+
+Bash
+npm run dev
+For production build & start:
+
+Bash
+npm run build
+npm start
+Environment Variables
+See .env.example for the required variables:
+
+NODE_ENV, PORT
+
+DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_DATABASE, DB_SSL
+
+FRONTEND_URL
+
+JWT_SECRET, JWT_EXPIRES_IN
+
+SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM
+
+Deployment
+Backend: Deployed on Render (https://professional-boilerplate-454d.onrender.com/api)
+
+Database: Hosted on Hostinger MySQL PhpMyAdmin
+
+Email Service: Brevo SMTP (smtp-relay.brevo.com)
+
+Frontend: Deployed on Vercel (https://auth-frontend-ten-self.vercel.app)
