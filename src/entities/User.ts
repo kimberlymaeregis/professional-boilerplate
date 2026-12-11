@@ -50,7 +50,11 @@ export class User {
    @Column({ default: true })
    isActive!: boolean;
 
+   @Column({length:10, type: 'varchar', nullable: true})
+   phonenumber!: string | null;
 
+   @Column({ type: 'varchar', length: 30, nullable: true })
+  gender?: string | null;  
    // === EMAIL VERIFICATION FIELDS ===
   
    @Column({ default: false })

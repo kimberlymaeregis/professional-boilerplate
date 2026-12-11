@@ -39,6 +39,21 @@ export const registerSchema = Joi.object({
        .min(13)
        .max(120)
        .optional(),
+
+       gender: Joi.string()
+       .max(30)
+       .optional()
+       .allow('', null),
+       
+    phonenumber: Joi.string()
+        .length(10)
+        .pattern(new RegExp('^[0-9]+$'))
+        .required()
+        .messages({
+            'string.length': 'Phone number must be exactly 11 characters',
+            'string.pattern.base': 'Phone number must contain only digits',
+            'any.required': 'Phone number is required',
+        })
 });
 
 

@@ -27,6 +27,8 @@ interface AuthResponse {
     email: string;
     name: string;
     age?: number | null;
+    gender?: string | null;
+    phonenumber?: string | null;
     role: UserRole;
     createdAt: Date;
   };
@@ -44,6 +46,8 @@ export class AuthService {
         email: true,
         name: true,
         age: true,
+        gender: true,
+        phonenumber: true,
         password: true,
         role: true,
         isActive: true,
@@ -99,6 +103,8 @@ export class AuthService {
         email: user.email,
         name: user.name,
         age: user.age,
+        gender: user.gender,
+        phonenumber: user.phonenumber,
         role: user.role,
         createdAt: user.createdAt,
       },
@@ -132,6 +138,8 @@ export class AuthService {
         email: true,
         name: true,
         age: true,
+        gender: true,
+        phonenumber: true,
         role: true,
         isActive: true,
         createdAt: true,
